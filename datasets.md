@@ -29,7 +29,7 @@ An example notebook that uses the SST-2 dataset is at [SST-2 Notebook](samples/s
      **Analysis**
        The scarcasm detection dataset is not usable since it only contains labels for sarcasm and not for sentiment analysis
   
-- GoEmotions - introduce examples containing more complicated and overlapping emotional information.  This site also has code where they fine tuned a pre-trained BERT model.  [GoEmotions](https://github.com/google-research/google-research/blob/master/goemotions/README.md).  Go emotions has 27 different labels, but they provide a sentiment dictionary to group those emotion labels into positive, neutral, or negative sentiment.  A sentence can have more than one emotion label, so in the test notebook there is a vote for each label and the sentiment with the most votes wins.
+- GoEmotions - introduce examples containing more complicated and overlapping emotional information.  This site also has code where they fine tuned a pre-trained BERT model.  [GoEmotions](https://github.com/google-research/google-research/blob/master/goemotions/README.md). GoEmotions has 27 emotion labels plus neutral. The official mapping groups emotions into positive, negative, and ambiguous. Our sample notebook uses a unanimous rule: every emotion must map to positive or every emotion must map to negative; all other combinations become neutral.
      **Analysis**
        This dataset tests for 27 different labels and a sentence can have more than one label.  They provide a sentiment mapping file that maps emotions to sentiment analysis.  As a result we can use this dataset.  A sample of how to use this dataset and how to map it can be found in the [GOEmotions Notebook](samples/go_emotions.ipynb)
   
@@ -39,3 +39,23 @@ An example notebook that uses the SST-2 dataset is at [SST-2 Notebook](samples/s
        This dataset is unique in that unlike the other datasets it provides labels for both sentiment analysis and sarcasm allowing us to easily test sentiment analysis scenarios with sarcasm.
 
   A notebook showing how to use BESSTIE can be found at [BESTIE Notebook](samples/BESSTIE_test.ipynb)
+
+## Azure sentiment evaluation
+
+[Azure sentiment evaluation](experiments/azure_sentiment_eval.ipynb) currently
+evaluates all **872 SST-2 validation samples**, with `SAMPLE_SIZE = 872` and
+`RANDOM_SEED = 42`. BESSTIE, GoEmotions, and TweetEval entries are commented out
+in `SOURCES`; their loaders remain available if re-enabled. The seed controls
+the ordering of the complete validation split.
+
+Run with the repository's `.venv` kernel and `datasets`, `pandas`, and `requests`.
+Fresh runs require `NJIT_AZURE_LANGUAGE_KEY` and send sampled text to Azure,
+which may incur charges. `NJIT_AZURE_LANGUAGE_ENDPOINT` can override the sample
+endpoint. No credentials are written to disk.
+
+Per-dataset JSON files under `experiments/azure_sentiment_results/` retain original
+samples, full Azure responses, model versions, and scored records. Unchanged
+successful runs reuse them without network access; changing the count or seed
+regenerates them. The notebook displays accuracy for the configured datasets, counting
+Azure neutral/mixed predictions as incorrect. The seed reproduces samples,
+not future cloud model predictions.
