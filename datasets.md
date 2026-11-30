@@ -59,3 +59,34 @@ successful runs reuse them without network access; changing the count or seed
 regenerates them. The notebook displays accuracy for the configured datasets, counting
 Azure neutral/mixed predictions as incorrect. The seed reproduces samples,
 not future cloud model predictions.
+
+## Azure sentiment agent evaluation
+
+[Azure sentiment agent evaluation](experiments/azure_sentiment_agent_eval.ipynb)
+uses the same pinned datasets, sampling, accuracy policy,
+and incorrect-example display through the existing `njit-sentiment-agent` from
+[the agent sample](samples/azure_sentiment_analysis_agent_test.ipynb).
+Run with the `.venv` kernel and the evaluation dependencies above plus
+`azure-ai-projects>=2.1.0` and `azure-identity`. Fresh runs authenticate using
+`DefaultAzureCredential`; no Language API key is needed.
+`NJIT_AZURE_PROJECT_ENDPOINT` and `NJIT_AZURE_AGENT_NAME` override the sample defaults.
+
+Statements are batched in groups of up to 20, with a separate conversation and
+agent call per batch. Returned string IDs match each prediction to its input,
+regardless of response order or paraphrased text. The current 10-sample quick
+test uses one call; set `SAMPLE_SIZE = 872` to evaluate the full split in 44 calls
+(43 batches of 20 and a final batch of 12). Calls may incur charges; conversations remain in the
+service as in the sample. Full responses, original samples, scored records,
+conversation IDs, and fresh-run elapsed seconds are saved separately under
+`experiments/azure_sentiment_agent_results/`. Successful unchanged runs reuse
+that cache without data downloads or Azure calls. Batch size is part of cache
+identity, so prior single-statement caches are regenerated. Invalid or incomplete output
+stops evaluation and is not reused. The agent reports scalar confidence, not
+Language API per-class scores. Delete the cache to refresh after changing the
+agent's server-side configuration.
+
+HTTP 429 rate limits on conversation or response requests print a notice, wait
+20 seconds, and retry the failed request until it succeeds or execution is
+interrupted. Completed batches are not replayed. SDK automatic retries are
+disabled so this delay applies to every 429; other errors stop evaluation.
+Fresh-run elapsed time includes retry waits.
