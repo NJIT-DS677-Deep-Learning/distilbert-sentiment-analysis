@@ -1,0 +1,55 @@
+{
+  "model": "TF-IDF + logistic regression",
+  "split": "validation",
+  "num_examples": 872,
+  "f1_positive": 0.8311688311688312,
+  "f1_macro": 0.8204624643649034,
+  "dataset": "stanfordnlp/sst2",
+  "revision": "8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb",
+  "training_rows": 67349,
+  "validation_rows": 872,
+  "tuning_accuracy": {
+    "1.0": 0.9056846267918932,
+    "4.0": 0.9197231833910035
+  },
+  "selected_C": 4.0,
+  "correct": 716,
+  "accuracy": 0.8211009174311926,
+  "classification_report": {
+    "0": {
+      "precision": 0.8469387755102041,
+      "recall": 0.7757009345794392,
+      "f1-score": 0.8097560975609757,
+      "support": 428.0
+    },
+    "1": {
+      "precision": 0.8,
+      "recall": 0.8648648648648649,
+      "f1-score": 0.8311688311688312,
+      "support": 444.0
+    },
+    "accuracy": 0.8211009174311926,
+    "macro avg": {
+      "precision": 0.823469387755102,
+      "recall": 0.8202828997221521,
+      "f1-score": 0.8204624643649034,
+      "support": 872.0
+    },
+    "weighted avg": {
+      "precision": 0.8230387567871186,
+      "recall": 0.8211009174311926,
+      "f1-score": 0.8206589114622231,
+      "support": 872.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      332,
+      96
+    ],
+    [
+      60,
+      384
+    ]
+  ]
+}
