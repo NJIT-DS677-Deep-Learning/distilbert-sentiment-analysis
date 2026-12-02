@@ -232,3 +232,5 @@ __marimo__/
 .copilot-tracking/reviews/plans/2026-11-14/sst2-sample-plan-critique.md
 .copilot-tracking/rpi-sessions/2026-11-14/sst2-sample/sst2-sample-state.json
 /.copilot-tracking
+/data/
+/experiments/results/tfidf_lr_sst2_pipeline.joblib
