@@ -78,8 +78,8 @@ target/
 
 # Jupyter Notebook
 .ipynb_checkpoints
-experiments/azure_sentiment_results/
-experiments/azure_sentiment_agent_results/
+experiments/azure_sentiment_results/*.json
+experiments/azure_sentiment_agent_results/*.json
 
 # IPython
 profile_default/
