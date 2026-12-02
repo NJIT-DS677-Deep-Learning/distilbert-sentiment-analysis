@@ -78,6 +78,8 @@ target/
 
 # Jupyter Notebook
 .ipynb_checkpoints
+experiments/azure_sentiment_results/
+experiments/azure_sentiment_agent_results/
 
 # IPython
 profile_default/
@@ -229,5 +231,6 @@ __marimo__/
 .copilot-tracking/reviews/logs/2026-11-14/sst2-sample-review.md
 .copilot-tracking/reviews/plans/2026-11-14/sst2-sample-plan-critique.md
 .copilot-tracking/rpi-sessions/2026-11-14/sst2-sample/sst2-sample-state.json
+/.copilot-tracking
 /data/
 /experiments/results/tfidf_lr_sst2_pipeline.joblib
