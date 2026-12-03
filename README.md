@@ -10,3 +10,18 @@ Test of DistilBERT using sentiment analysis
 **Upper bound -** Finally, we will run a sample from each dataset through current state-of-the-art industry models. Their accuracy gives an approximate upper limit on achievable performance.
 
 The candidate datasets are at [Datasets](datasets.md)
+
+## Fine-tuning DistilBERT on SST-2
+
+[Fine-tuning notebook](experiments/finetune_distilbert.ipynb) trains
+`distilbert-base-uncased` on the SST-2 `train` split and evaluates on the
+`validation` split. Run it from the repository root or `experiments/` directory.
+The default parameters use the full dataset; set `TRAIN_EXAMPLES` and
+`EVAL_EXAMPLES` to small integers for a smoke run.
+
+Training writes the complete reusable model, tokenizer, configuration, and
+`training_summary.json` to
+`experiments/models/distilbert-sst2-finetuned/`. The directory is ignored by
+Git. Load it later with `AutoTokenizer.from_pretrained(...)` and
+`AutoModelForSequenceClassification.from_pretrained(...)` using that local
+path.
