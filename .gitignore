@@ -78,6 +78,7 @@ target/
 
 # Jupyter Notebook
 .ipynb_checkpoints
+experiments/models/
 experiments/azure_sentiment_results/*.json
 experiments/azure_sentiment_agent_results/*.json
 
