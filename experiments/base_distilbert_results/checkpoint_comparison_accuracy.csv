@@ -1,0 +1,4 @@
+dataset,samples,base_random_head_correct,finetuned_sst2_correct,local_finetuned_correct,azure_language_correct,azure_agent_correct,base_random_head_accuracy_percent,finetuned_sst2_accuracy_percent,local_finetuned_accuracy_percent,azure_language_accuracy_percent,azure_agent_accuracy_percent
+go_emotions,872,313,686,685,656,698,35.89449541284404,78.6697247706422,78.55504587155963,75.22935779816514,80.04587155963303
+sst2,872,379,794,783,651,837,43.46330275229358,91.05504587155963,89.79357798165138,74.6559633027523,95.9862385321101
+tweeteval,872,505,696,700,502,804,57.91284403669725,79.81651376146789,80.27522935779817,57.56880733944954,92.20183486238533

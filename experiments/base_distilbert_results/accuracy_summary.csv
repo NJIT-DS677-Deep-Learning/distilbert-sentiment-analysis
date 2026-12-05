@@ -1,0 +1,5 @@
+dataset,split,samples,correct,accuracy_percent
+BESSTIE,validation,872,499,57.22477064220183
+go_emotions,test,872,313,35.89449541284404
+sst2,validation,872,379,43.46330275229358
+tweeteval,test,872,505,57.91284403669725
