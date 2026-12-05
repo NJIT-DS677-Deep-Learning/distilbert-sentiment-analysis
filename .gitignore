@@ -236,3 +236,10 @@ __marimo__/
 /.copilot-tracking
 /data/
 /experiments/results/tfidf_lr_sst2_pipeline.joblib
+
+# Wulver experiment assets
+/experiments/wulver/assets/
+
+# Wulver job logs
+/experiments/wulver/logs/*
+!/experiments/wulver/logs/.gitkeep
