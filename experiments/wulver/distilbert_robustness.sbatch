@@ -59,7 +59,8 @@ print('transformers=',transformers.__version__,'sklearn=',sklearn.__version__)
 assert torch.cuda.is_available(), 'GPU not visible: check modules and the PyTorch CUDA build'
 PY
 
-srun python experiments/wulver/evaluate_robustness.py \
+# Run a single Python process within this SLURM GPU allocation.
+python experiments/wulver/evaluate_robustness.py \
   --model "$MODEL" --dataset "$DATASET" \
   --device cuda --batch-size 32 --max-length 128
 

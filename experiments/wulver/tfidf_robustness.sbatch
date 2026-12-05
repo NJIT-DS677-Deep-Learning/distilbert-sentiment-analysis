@@ -36,7 +36,8 @@ python --version
 
 export PYTHONUNBUFFERED=1
 
+# Run both CPU evaluations sequentially within the allocation.
 for DATASET in sst2 besstie; do
-  srun python experiments/wulver/evaluate_robustness.py \
+  python experiments/wulver/evaluate_robustness.py \
     --model tfidf --dataset "$DATASET" --device cpu
 done
