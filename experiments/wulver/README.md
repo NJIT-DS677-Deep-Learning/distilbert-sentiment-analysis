@@ -50,6 +50,40 @@ once; sarcasm subgroups are descriptive and not a randomized intervention.
    machine to regenerate it on SST-2 training data and transfer the output.
    Do not load `.joblib` files from unknown authors (pickle security).
 
+## Verified Wulver Course Configuration
+
+The DS677 Fall 2026 course uses the following Wulver configuration:
+
+| Setting | Value |
+|---|---|
+| CPU partition | `course` |
+| GPU partition | `course_gpu` |
+| QoS | `course` |
+| Miniforge3 module | `Miniforge3/24.11.3-0` |
+| Course workspace | `/course/2026/fall/ds/677/<instructor_ucid>/<student_ucid>` |
+
+Each student must use their assigned course account and workspace.
+
+### Verify Your Configuration
+
+After connecting to Wulver:
+
+```bash
+pwd
+quota_info
+sacctmgr show assoc user="$USER" format=Account%50,Partition%20,QOS%20
+sinfo -o "%P %a %l %D"
+module avail Miniforge3
+```
+
+Use the course account reported by `quota_info` or `sacctmgr` when submitting SLURM jobs. Replace the account placeholder in the batch scripts or supply the account using the `sbatch --account` option.
+
+All project files, model checkpoints, datasets, and experiment outputs should be stored in the assigned course workspace.
+
+An existing DS677 Conda environment may already be available from earlier course exercises. Verify it before installing additional dependencies.
+
+Do not run GPU inference, model training, or resource-intensive installations directly on Wulver login nodes. Use an allocated compute node or SLURM batch job.
+
 ## Recommended workflow
 
 ### A. Prepare input assets (on a connected machine)
