@@ -81,6 +81,7 @@ target/
 experiments/models/
 experiments/azure_sentiment_results/*.json
 experiments/azure_sentiment_agent_results/*.json
+experiments/finetuned_distilbert_results/*.json
 
 # IPython
 profile_default/
