@@ -19,6 +19,7 @@ BESSTIE_ID = "unswnlporg/BESSTIE"
 BESSTIE_REV = "4f1c0b2a6e2a3bd02631e6ea0b6e0c9eaa09a0e7"  # repository BESSTIE sample
 BESSTIE_CONFIGS = ("en_AU", "en_IN", "en_UK")
 PUBLISHED_ID = "distilbert/distilbert-base-uncased-finetuned-sst-2-english"
+PUBLISHED_REV = "714eb0fa89d2f80546fda750413ed43d93601a13"
 
 
 def sha256(path):
@@ -46,7 +47,8 @@ def prepare_datasets(manifest):
         for r in ds
     ]
     if len(rows) != 872:
-        raise RuntimeError(f"SST-2 validation expected 872 examples; got {len(rows)}")
+        raise RuntimeError(
+            f"SST-2 validation expected 872 examples; got {len(rows)}")
     for r in rows:
         if r["true_label"] not in (0, 1) or not r["text"]:
             raise ValueError("Invalid SST-2 row")
@@ -59,7 +61,8 @@ def prepare_datasets(manifest):
     all_rows = []
     counts = {}
     for config in BESSTIE_CONFIGS:
-        ds = load_dataset(BESSTIE_ID, config, revision=BESSTIE_REV, split="validation")
+        ds = load_dataset(BESSTIE_ID, config,
+                          revision=BESSTIE_REV, split="validation")
         counts[config] = len(ds)
         for i, r in enumerate(ds):
             label = int(r["sentiment"])
@@ -74,7 +77,8 @@ def prepare_datasets(manifest):
     if counts != {"en_AU": 371, "en_IN": 454, "en_UK": 386}:
         raise RuntimeError(f"Unexpected BESSTIE split sizes: {counts}")
     if len(all_rows) != 1211:
-        raise RuntimeError(f"BESSTIE validation expected 1211 examples; got {len(all_rows)}")
+        raise RuntimeError(
+            f"BESSTIE validation expected 1211 examples; got {len(all_rows)}")
     manifest["datasets"]["besstie"] = {
         "dataset": BESSTIE_ID, "revision": BESSTIE_REV,
         "split": "validation", "configs": list(BESSTIE_CONFIGS), "config_counts": counts,
@@ -87,16 +91,25 @@ def prepare_published(manifest):
     from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
-    tokenizer = AutoTokenizer.from_pretrained(PUBLISHED_ID)
-    model = AutoModelForSequenceClassification.from_pretrained(PUBLISHED_ID)
+    tokenizer = AutoTokenizer.from_pretrained(
+        PUBLISHED_ID,
+        revision=PUBLISHED_REV,
+    )
+    model = AutoModelForSequenceClassification.from_pretrained(
+        PUBLISHED_ID,
+        revision=PUBLISHED_REV,
+    )
     labels = {int(k): str(v).upper() for k, v in model.config.id2label.items()}
     if labels != {0: "NEGATIVE", 1: "POSITIVE"}:
         raise ValueError(f"Unexpected pretrained label mapping: {labels}")
     tokenizer.save_pretrained(MODEL_DIR)
     model.save_pretrained(MODEL_DIR, safe_serialization=True)
     manifest["models"]["published"] = {
-        "hub_id": PUBLISHED_ID, "local_dir": str(MODEL_DIR.relative_to(ROOT)),
+        "hub_id": PUBLISHED_ID,
+        "revision": PUBLISHED_REV,
+        "local_dir": str(MODEL_DIR.relative_to(ROOT)),
         "config_sha256": sha256(MODEL_DIR / "config.json"),
+        "weights_sha256": sha256(MODEL_DIR / "model.safetensors"),
     }
     print("Prepared published checkpoint:", MODEL_DIR, flush=True)
 
@@ -107,7 +120,8 @@ def main():
     parser.add_argument("--published-only", action="store_true")
     args = parser.parse_args()
     if args.datasets_only and args.published_only:
-        parser.error("Choose at most one of --datasets-only and --published-only")
+        parser.error(
+            "Choose at most one of --datasets-only and --published-only")
     ASSETS.mkdir(parents=True, exist_ok=True)
     manifest_path = ASSETS / "manifest.json"
     if manifest_path.exists():
@@ -120,7 +134,8 @@ def main():
         prepare_datasets(manifest)
     if not args.datasets_only:
         prepare_published(manifest)
-    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    manifest_path.write_text(json.dumps(
+        manifest, indent=2) + "\n", encoding="utf-8")
     print("Manifest:", manifest_path, flush=True)
 
 
