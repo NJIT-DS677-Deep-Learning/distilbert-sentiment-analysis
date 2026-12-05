@@ -17,10 +17,24 @@ set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit from repository root}"
 test -f README.md || { echo "Submit this batch script from the repository root" >&2; exit 1; }
 
-# Adapt these module/environment lines to your existing DS677 Wulver setup.
-module load Miniforge3
+# Load the verified Wulver Miniforge3 module.
+module load Miniforge3/24.11.3-0
 source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate "${DS677_CONDA_ENV:-ds677}"
+
+# The repository is cloned directly inside the assigned
+# course workspace, alongside the envs/ directory.
+COURSE_DIR="$(dirname "$SLURM_SUBMIT_DIR")"
+CONDA_ENV_PATH="${DS677_CONDA_ENV:-${COURSE_DIR}/envs/ds677}"
+
+if [[ ! -x "${CONDA_ENV_PATH}/bin/python" ]]; then
+    echo "Conda environment not found: ${CONDA_ENV_PATH}" >&2
+    exit 1
+fi
+
+conda activate "$CONDA_ENV_PATH"
+
+echo "Python executable: $(command -v python)"
+python --version
 
 export TOKENIZERS_PARALLELISM=false
 export PYTHONUNBUFFERED=1

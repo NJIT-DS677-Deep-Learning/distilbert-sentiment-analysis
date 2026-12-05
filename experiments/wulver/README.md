@@ -137,12 +137,33 @@ if you want the CPU job.
 ### C. Verify environment on Wulver (login node: lightweight imports only)
 
 ```bash
-cd YOUR_ASSIGNED_COURSE_DIRECTORY/distilbert-sentiment-analysis
-module load Miniforge3
+# Run from the repository root inside your course workspace.
+module load Miniforge3/24.11.3-0
 source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate ds677
+
+# Use the existing path-based DS677 environment.
+conda activate "$(dirname "$PWD")/envs/ds677"
+
+# Verify Python and essential imports.
+which python
+python --version
+
 python -c 'import torch, transformers, datasets, sklearn, joblib; print(torch.__version__, transformers.__version__)'
+
+python -m pip check
 ```
+
+### Existing DS677 Environment
+
+The Fall 2026 Wulver environment was previously configured using Python 3.11 and CUDA-enabled PyTorch. GPU availability and GPU matrix multiplication were successfully verified in an earlier SLURM allocation.
+
+The robustness evaluation scripts reuse this environment rather than creating a new one.
+
+The existing environment contains Hugging Face Datasets 1.1.1, which is below the version specified in `requirements.txt`. This does not affect the batch inference scripts because evaluation datasets are prepared beforehand and loaded from local JSONL files. The asset-preparation environment must be checked separately before running `prepare_assets.py`.
+
+GPU availability will be verified again during the first DistilBERT SLURM evaluation.
+
+The SLURM scripts expect the repository to be located directly beneath the assigned course directory, alongside `envs/ds677`. Set `DS677_CONDA_ENV` to an absolute environment path if using a different layout.
 
 If a package is missing, use the existing course environment and install only
 missing dependencies from `experiments/wulver/requirements.txt`. Do **not**
