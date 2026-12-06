@@ -1,0 +1,4 @@
+dataset,split,samples,negative_samples,positive_samples,correct,accuracy,accuracy_percent
+go_emotions,test,872,297,575,611,0.7006880733944955,70.06880733944955
+sst2,validation,872,428,444,716,0.8211009174311926,82.11009174311926
+tweeteval,test,872,526,346,608,0.6972477064220184,69.72477064220183
