@@ -11,6 +11,19 @@ Test of DistilBERT using sentiment analysis
 
 The candidate datasets are at [Datasets](datasets.md)
 
+## Run the experiment sequence
+
+[Main notebook](experiments/main.ipynb) runs the
+[TF-IDF baseline script](src/tfidf_baseline.py) first, then the six experiment
+notebooks in order and displays their fresh graphs, tables, and text outputs after each
+finishes. Each child runs in an isolated kernel using the main notebook's
+Python interpreter, without rewriting the child notebook. The baseline script
+runs in the main kernel with its own namespace and prints its results summary.
+Read its prerequisites before using **Run All**: fine-tuning requires CUDA,
+its dependency-install toggle should be disabled once packages are ready,
+and the Azure evaluators run before the base comparison to provide its saved
+results. Fresh Azure calls may incur charges.
+
 ## Fine-tuning DistilBERT on SST-2
 
 [Fine-tuning notebook](experiments/finetune_distilbert.ipynb) trains
