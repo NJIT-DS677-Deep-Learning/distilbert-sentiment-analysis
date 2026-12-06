@@ -1,0 +1,26 @@
+{
+  "model": "TF-IDF + logistic regression",
+  "trained_on": "stanfordnlp/sst2 train (not retrained)",
+  "dataset": "go_emotions",
+  "split": "test",
+  "revision": "7951440944924ac61b6e2f9a2a3c715834005c40",
+  "num_examples": 872,
+  "negative_examples": 297,
+  "positive_examples": 575,
+  "sample_seed": 42,
+  "correct": 611,
+  "accuracy": 0.7006880733944955,
+  "f1_positive": 0.7428571428571429,
+  "f1_macro": 0.6924162257495591,
+  "confusion_matrix": [
+    [
+      234,
+      63
+    ],
+    [
+      198,
+      377
+    ]
+  ],
+  "model_sha256": "8bf2acd134840099709e1213cebbe9de7e9c651f686a4bc8a353e90ff971b4b1"
+}

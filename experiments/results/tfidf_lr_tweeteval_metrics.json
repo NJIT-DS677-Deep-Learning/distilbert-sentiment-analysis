@@ -1,0 +1,26 @@
+{
+  "model": "TF-IDF + logistic regression",
+  "trained_on": "stanfordnlp/sst2 train (not retrained)",
+  "dataset": "tweeteval",
+  "split": "test",
+  "revision": "b3a375baf0f409c77e6bc7aa35102b7b3534f8be",
+  "num_examples": 872,
+  "negative_examples": 526,
+  "positive_examples": 346,
+  "sample_seed": 42,
+  "correct": 608,
+  "accuracy": 0.6972477064220184,
+  "f1_positive": 0.65625,
+  "f1_macro": 0.6928790983606558,
+  "confusion_matrix": [
+    [
+      356,
+      170
+    ],
+    [
+      94,
+      252
+    ]
+  ],
+  "model_sha256": "8bf2acd134840099709e1213cebbe9de7e9c651f686a4bc8a353e90ff971b4b1"
+}
