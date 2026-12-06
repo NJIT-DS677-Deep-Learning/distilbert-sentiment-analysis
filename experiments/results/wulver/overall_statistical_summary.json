@@ -1,0 +1,145 @@
+{
+  "confidence_level": 0.95,
+  "datasets": {
+    "sst2": {
+      "n": 872,
+      "data_sha256": "3dd3b2ce78f9777bde3953869daf6847e7e9bcc5ace45b4d7f90c61031b2626f",
+      "models": {
+        "published": {
+          "n": 872,
+          "correct": 794,
+          "accuracy": 0.9105504587155964,
+          "macro_f1": 0.9104298356510746,
+          "wilson_95_lower": 0.8897635575957351,
+          "wilson_95_upper": 0.9277359941657014
+        },
+        "independent": {
+          "n": 872,
+          "correct": 783,
+          "accuracy": 0.8979357798165137,
+          "macro_f1": 0.8978227697444384,
+          "wilson_95_lower": 0.8760655050454796,
+          "wilson_95_upper": 0.916315345404851
+        },
+        "tfidf": {
+          "n": 872,
+          "correct": 716,
+          "accuracy": 0.8211009174311926,
+          "macro_f1": 0.8204624643649034,
+          "wilson_95_lower": 0.7942708297271939,
+          "wilson_95_upper": 0.8451142945554937
+        }
+      }
+    },
+    "besstie": {
+      "n": 1211,
+      "data_sha256": "532454cdbfd77e4abb29bee1c3c516df0c36e49c0b7340d67100689bac995c5b",
+      "models": {
+        "published": {
+          "n": 1211,
+          "correct": 1018,
+          "accuracy": 0.8406275805119736,
+          "macro_f1": 0.8406062775987588,
+          "wilson_95_lower": 0.818939883967931,
+          "wilson_95_upper": 0.8601610752641221
+        },
+        "independent": {
+          "n": 1211,
+          "correct": 1018,
+          "accuracy": 0.8406275805119736,
+          "macro_f1": 0.8406206250848133,
+          "wilson_95_lower": 0.818939883967931,
+          "wilson_95_upper": 0.8601610752641221
+        },
+        "tfidf": {
+          "n": 1211,
+          "correct": 893,
+          "accuracy": 0.7374071015689513,
+          "macro_f1": 0.7373768372123474,
+          "wilson_95_lower": 0.7119002392638732,
+          "wilson_95_upper": 0.7614125505039212
+        }
+      }
+    }
+  },
+  "paired_tests": [
+    {
+      "model_a": "published",
+      "model_b": "independent",
+      "both_correct": 770,
+      "a_only_correct": 24,
+      "b_only_correct": 13,
+      "both_wrong": 65,
+      "discordant": 37,
+      "accuracy_difference_pp": 1.261467889908257,
+      "mcnemar_exact_p": 0.09887174959294498,
+      "dataset": "sst2",
+      "mcnemar_holm_p": 0.19774349918588996
+    },
+    {
+      "model_a": "published",
+      "model_b": "tfidf",
+      "both_correct": 680,
+      "a_only_correct": 114,
+      "b_only_correct": 36,
+      "both_wrong": 42,
+      "discordant": 150,
+      "accuracy_difference_pp": 8.944954128440367,
+      "mcnemar_exact_p": 1.2230158961603492e-10,
+      "dataset": "sst2",
+      "mcnemar_holm_p": 4.892063584641397e-10
+    },
+    {
+      "model_a": "independent",
+      "model_b": "tfidf",
+      "both_correct": 672,
+      "a_only_correct": 111,
+      "b_only_correct": 44,
+      "both_wrong": 45,
+      "discordant": 155,
+      "accuracy_difference_pp": 7.68348623853211,
+      "mcnemar_exact_p": 7.281543644032513e-08,
+      "dataset": "sst2",
+      "mcnemar_holm_p": 2.1844630932097538e-07
+    },
+    {
+      "model_a": "published",
+      "model_b": "independent",
+      "both_correct": 970,
+      "a_only_correct": 48,
+      "b_only_correct": 48,
+      "both_wrong": 145,
+      "discordant": 96,
+      "accuracy_difference_pp": 0.0,
+      "mcnemar_exact_p": 1.0,
+      "dataset": "besstie",
+      "mcnemar_holm_p": 1.0
+    },
+    {
+      "model_a": "published",
+      "model_b": "tfidf",
+      "both_correct": 810,
+      "a_only_correct": 208,
+      "b_only_correct": 83,
+      "both_wrong": 110,
+      "discordant": 291,
+      "accuracy_difference_pp": 10.32204789430223,
+      "mcnemar_exact_p": 1.5277771234400761e-13,
+      "dataset": "besstie",
+      "mcnemar_holm_p": 9.166662740640458e-13
+    },
+    {
+      "model_a": "independent",
+      "model_b": "tfidf",
+      "both_correct": 810,
+      "a_only_correct": 208,
+      "b_only_correct": 83,
+      "both_wrong": 110,
+      "discordant": 291,
+      "accuracy_difference_pp": 10.32204789430223,
+      "mcnemar_exact_p": 1.5277771234400761e-13,
+      "dataset": "besstie",
+      "mcnemar_holm_p": 9.166662740640458e-13
+    }
+  ]
+}
