@@ -1,0 +1,69 @@
+{
+  "seed": 42,
+  "base_model": "distilbert/distilbert-base-uncased",
+  "dataset": "stanfordnlp/sst2",
+  "dataset_revision": "8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb",
+  "train_examples": 67349,
+  "validation_examples": 872,
+  "config": {
+    "epochs": 3,
+    "learning_rate": 2e-05,
+    "train_batch_size": 16,
+    "weight_decay": 0.01,
+    "max_length": 128,
+    "fp16": true,
+    "lr_scheduler": "linear",
+    "warmup_steps": 0,
+    "selection": "best epoch by validation macro F1"
+  },
+  "best_checkpoint_epoch": 3,
+  "per_epoch": [
+    {
+      "epoch": 1,
+      "eval_loss": 0.30376797914505005,
+      "accuracy": 0.8967889908256881,
+      "macro_f1": 0.8967346680982757
+    },
+    {
+      "epoch": 2,
+      "eval_loss": 0.406662255525589,
+      "accuracy": 0.8899082568807339,
+      "macro_f1": 0.8894190378061346
+    },
+    {
+      "epoch": 3,
+      "eval_loss": 0.4154902696609497,
+      "accuracy": 0.8979357798165137,
+      "macro_f1": 0.8978227697444384
+    }
+  ],
+  "final": {
+    "correct": 783,
+    "accuracy": 0.8979357798165137,
+    "macro_f1": 0.8978227697444384,
+    "positive_f1": 0.9012208657047724,
+    "confusion_matrix": [
+      [
+        377,
+        51
+      ],
+      [
+        38,
+        406
+      ]
+    ],
+    "wilson_95": [
+      0.8760655050454796,
+      0.916315345404851
+    ]
+  },
+  "training_loss": 0.14744588269756978,
+  "train_seconds": 265.63704895973206,
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.26.0",
+    "gpu": "NVIDIA GeForce RTX 3080 Ti"
+  },
+  "completed_at_utc": "2026-12-10T23:49:56.815815+00:00"
+}
