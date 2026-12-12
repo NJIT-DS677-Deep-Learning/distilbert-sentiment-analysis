@@ -1,0 +1,25 @@
+panel,dataset,model,label,split,samples,correct,source,note,accuracy_percent,status
+sst2,sst2,base,DistilBERT (random-head control),validation,872,379,experiments/base_distilbert_results/accuracy_summary.csv,Summary-level evidence; random-head control.,43.46330275229358,available
+sst2,sst2,published,DistilBERT (published SST-2),validation,872,794,experiments/base_distilbert_results/checkpoint_comparison_accuracy.csv,Summary-level evidence; source notebook checked sample alignment.,91.05504587155963,available
+sst2,sst2,local,DistilBERT (local fine-tuned),validation,872,783,experiments/finetuned_distilbert_results/sst2_results.json,,89.79357798165138,available
+sst2,sst2,tfidf,TF-IDF + logistic regression,validation,872,716,experiments/results/tfidf_lr_sst2_metrics.json;experiments/results/tfidf_lr_sst2_predictions.csv,,82.11009174311927,available
+sst2,sst2,azure,Azure Language sentiment,validation,872,651,experiments/azure_sentiment_results/sst2_results.json,,74.6559633027523,available
+sst2,sst2,agent,Azure sentiment agent,validation,872,837,experiments/azure_sentiment_agent_results/sst2_results.json,,95.9862385321101,available
+go_emotions,go_emotions,base,DistilBERT (random-head control),test,872,313,experiments/base_distilbert_results/accuracy_summary.csv,Summary-level evidence; random-head control.,35.89449541284404,available
+go_emotions,go_emotions,published,DistilBERT (published SST-2),test,872,686,experiments/base_distilbert_results/checkpoint_comparison_accuracy.csv,Summary-level evidence; source notebook checked sample alignment.,78.6697247706422,available
+go_emotions,go_emotions,local,DistilBERT (local fine-tuned),test,872,685,experiments/finetuned_distilbert_results/go_emotions_results.json,,78.55504587155963,available
+go_emotions,go_emotions,tfidf,TF-IDF + logistic regression,test,872,611,experiments/results/tfidf_lr_go_emotions_metrics.json;experiments/results/tfidf_lr_go_emotions_predictions.csv,,70.06880733944953,available
+go_emotions,go_emotions,azure,Azure Language sentiment,test,872,656,experiments/azure_sentiment_results/go_emotions_results.json,,75.22935779816514,available
+go_emotions,go_emotions,agent,Azure sentiment agent,test,872,698,experiments/azure_sentiment_agent_results/go_emotions_results.json,,80.04587155963303,available
+tweeteval,tweeteval,base,DistilBERT (random-head control),test,872,505,experiments/base_distilbert_results/accuracy_summary.csv,Summary-level evidence; random-head control.,57.91284403669725,available
+tweeteval,tweeteval,published,DistilBERT (published SST-2),test,872,696,experiments/base_distilbert_results/checkpoint_comparison_accuracy.csv,Summary-level evidence; source notebook checked sample alignment.,79.81651376146789,available
+tweeteval,tweeteval,local,DistilBERT (local fine-tuned),test,872,700,experiments/finetuned_distilbert_results/tweeteval_results.json,,80.27522935779817,available
+tweeteval,tweeteval,tfidf,TF-IDF + logistic regression,test,872,608,experiments/results/tfidf_lr_tweeteval_metrics.json;experiments/results/tfidf_lr_tweeteval_predictions.csv,,69.72477064220183,available
+tweeteval,tweeteval,azure,Azure Language sentiment,test,872,502,experiments/azure_sentiment_results/tweeteval_results.json,,57.56880733944954,available
+tweeteval,tweeteval,agent,Azure sentiment agent,test,872,804,experiments/azure_sentiment_agent_results/tweeteval_results.json,,92.20183486238533,available
+BESSTIE,BESSTIE,base,DistilBERT (random-head control),validation,872,499,experiments/base_distilbert_results/accuracy_summary.csv,Summary-level evidence; random-head control.,57.22477064220183,available
+BESSTIE,BESSTIE,published,DistilBERT (published SST-2) (Wulver),validation,1211,1018,experiments/results/wulver/overall_statistical_summary.json,"Wulver validation run on 1,211 rows; other BESSTIE bars use 872-row samples. Summary-level evidence; not a same-sample comparison.",84.06275805119736,available
+BESSTIE,BESSTIE,local,DistilBERT (local fine-tuned),validation,872,727,experiments/finetuned_distilbert_results/BESSTIE_results.json,,83.37155963302752,available
+BESSTIE,BESSTIE,tfidf,TF-IDF + logistic regression (Wulver),validation,1211,893,experiments/results/wulver/overall_statistical_summary.json,"Wulver validation run on 1,211 rows; other BESSTIE bars use 872-row samples. Summary-level evidence; not a same-sample comparison.",73.74071015689513,available
+BESSTIE,BESSTIE,azure,Azure Language sentiment,validation,872,462,experiments/azure_sentiment_results/BESSTIE_results.json,,52.981651376146786,available
+BESSTIE,BESSTIE,agent,Azure sentiment agent,validation,872,792,experiments/azure_sentiment_agent_results/BESSTIE_results.json,,90.8256880733945,available
