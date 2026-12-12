@@ -24,6 +24,50 @@ its dependency-install toggle should be disabled once packages are ready,
 and the Azure evaluators run before the base comparison to provide its saved
 results. Fresh Azure calls may incur charges.
 
+## Final report: accuracy across models and datasets
+
+The [model accuracy comparison](report/model_accuracy_comparison.png) combines
+the saved evaluations in one figure. Use the [PDF](report/model_accuracy_comparison.pdf)
+or [SVG](report/model_accuracy_comparison.svg) for report-quality vector graphics.
+The [source table](report/model_accuracy_comparison.csv) contains exact counts,
+unrounded percentages, sample sizes, evaluation protocols, and source paths.
+
+Regenerate from the repository root using the project Python environment with
+`matplotlib` installed:
+
+```powershell
+.\.venv\Scripts\python.exe src\compare_model_accuracy.py
+```
+
+The [generator](src/compare_model_accuracy.py) reads existing results only:
+it does not train models, download data, or call Azure. Keep the saved per-dataset
+JSON files from both Azure evaluators and the local fine-tuned evaluator, the base
+summary/comparison CSVs, TF-IDF metrics/predictions, and Wulver statistical summary
+in their original locations. Seed-sweep results are not needed. Some result JSON
+files are ignored by Git and must be copied separately to regenerate the figure.
+Missing required files or inconsistent results raise errors rather than silently
+dropping models.
+
+**Suggested caption:** Sentiment classification accuracy across six model
+configurations on SST-2 validation, GoEmotions test, TweetEval test, and BESSTIE
+validation. Only binary-eligible targets are included. SST-2, GoEmotions, and
+TweetEval compare matching 872-example evaluations. In the BESSTIE panel,
+published DistilBERT (1,018/1,211; 84.1%) and TF-IDF (893/1,211; 73.7%) use
+Wulver validation runs; the other four models retain their 872-example scores.
+Each BESSTIE bar identifies its sample size, and Wulver bars identify their source.
+BESSTIE is not a same-sample comparison across all models. No separate Wulver
+or seed-replication panel is included.
+
+**Interpretation:** The Azure agent has the highest observed accuracy in each
+primary dataset panel among models with saved results. The random-head
+DistilBERT is an untrained control, not a sentiment-trained baseline.
+Local fine-tuning uses SST-2 validation for checkpoint selection,
+so that validation score is not an untouched holdout estimate.
+Base/published cross-dataset scores and Wulver
+scores have summary-level provenance; Azure/local JSON and non-Wulver TF-IDF predictions
+support record-level checks. These are descriptive comparisons, not claims of
+statistical significance or a universal ranking of the models.
+
 ## Fine-tuning DistilBERT on SST-2
 
 [Fine-tuning notebook](experiments/finetune_distilbert.ipynb) trains
