@@ -1,0 +1,46 @@
+Python executable: /mmfs1/course/2026/fall/ds/677/ikoutis/tc96/envs/ds677/bin/python
+Python 3.11.18
+Job ID: 1748149; array task: 3; model: independent; dataset: besstie
+2026-12-05T21:13:43-05:00
+Sat Dec  5 21:13:43 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.159.04             Driver Version: 580.159.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-PCIE-40GB          On  |   00000000:3B:00.0 Off |                   On |
+| N/A   30C    P0             32W /  250W |     249MiB /  40960MiB |     N/A      Default |
+|                                         |                        |              Enabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA A100-PCIE-40GB          On  |   00000000:D8:00.0 Off |                   On |
+| N/A   32C    P0             31W /  250W |     249MiB /  40960MiB |     N/A      Default |
+|                                         |                        |              Enabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| MIG devices:                                                                            |
++------------------+----------------------------------+-----------+-----------------------+
+| GPU  GI  CI  MIG |              Shared Memory-Usage |        Vol|        Shared         |
+|      ID  ID  Dev |                Shared BAR1-Usage | SM     Unc| CE ENC  DEC  OFA  JPG |
+|                  |                                  |        ECC|                       |
+|==================+==================================+===========+=======================|
+|  0    3   0   0  |              71MiB /  9984MiB    | 28      0 |  2   0    1    0    0 |
+|                  |               0MiB /  6105MiB    |           |                       |
++------------------+----------------------------------+-----------+-----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+torch= 2.15.0+cu132 CUDA runtime= 13.2 CUDA ready= True
+transformers= 5.22.2 sklearn= 1.9.1
+independent / besstie: 1018/1211 correct, accuracy=84.0628%, macro F1=0.8406
+Wrote:
+  /mmfs1/course/2026/fall/ds/677/ikoutis/tc96/distilbert-sentiment-analysis/experiments/results/wulver/independent_besstie_metrics.json
+  /mmfs1/course/2026/fall/ds/677/ikoutis/tc96/distilbert-sentiment-analysis/experiments/results/wulver/independent_besstie_predictions.csv
+2026-12-05T21:14:10-05:00

@@ -1,0 +1,10 @@
+Python executable: /mmfs1/course/2026/fall/ds/677/ikoutis/tc96/envs/ds677/bin/python
+Python 3.11.18
+tfidf / sst2: 716/872 correct, accuracy=82.1101%, macro F1=0.8205
+Wrote:
+  /mmfs1/course/2026/fall/ds/677/ikoutis/tc96/distilbert-sentiment-analysis/experiments/results/wulver/tfidf_sst2_metrics.json
+  /mmfs1/course/2026/fall/ds/677/ikoutis/tc96/distilbert-sentiment-analysis/experiments/results/wulver/tfidf_sst2_predictions.csv
+tfidf / besstie: 893/1211 correct, accuracy=73.7407%, macro F1=0.7374
+Wrote:
+  /mmfs1/course/2026/fall/ds/677/ikoutis/tc96/distilbert-sentiment-analysis/experiments/results/wulver/tfidf_besstie_metrics.json
+  /mmfs1/course/2026/fall/ds/677/ikoutis/tc96/distilbert-sentiment-analysis/experiments/results/wulver/tfidf_besstie_predictions.csv
