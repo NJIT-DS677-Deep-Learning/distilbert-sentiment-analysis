@@ -30,8 +30,7 @@ once; sarcasm subgroups are descriptive and not a randomized intervention.
    scripts as real. Replace `REPLACE_WITH_YOUR_COURSE_ACCOUNT` **in both
    `.sbatch` files** before submission. Verify assigned partitions/QoS against
    the course's Canvas Wulver instructions if they differ from NJIT's public docs.
-2. The repository `.gitignore` excludes model checkpoints,
-   downloaded Wulver assets, and generated job logs.
+2. The repository `.gitignore` excludes downloaded Wulver assets.
    Verify these exclusions before copying large files.
    Review `git status` before staging to avoid committing
    model weights, sensitive tokens, or unintended outputs.
